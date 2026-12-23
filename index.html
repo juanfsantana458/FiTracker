@@ -29,7 +29,6 @@
     <div id="toasts" class="toasts"></div>
   </div>
 
-  <script src="app.js"></script>
   <script>
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       window.addEventListener('load', () => {
@@ -37,5 +36,15 @@
       });
     }
   </script>
+  <script>
+    window.addEventListener('error', (e) => {
+      if (e.message && /SyntaxError/.test(e.message)) {
+        const d = document.getElementById('app');
+        if (d) d.innerHTML = '<div class="empty-state">JS failed to load. Check the console.</div>';
+      }
+    });
+  </script>
+  <script src="app.js"></script>
+
 </body>
 </html>
